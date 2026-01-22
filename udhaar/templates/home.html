@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Digital Udhaar Book</title>
+</head>
+
+<body>
+
+    <h1>Add Udhaar</h1>
+
+    <form method="POST">
+        {% csrf_token %} {{ form.as_p }}
+
+        <button type="submit">Save Udhaar</button>
+    </form>
+
+</body>
+
+</html>

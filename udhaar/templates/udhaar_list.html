@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Udhaar List</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #0b0f19;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        
+        .container {
+            max-width: 520px;
+            margin: 20px auto 120px;
+            padding: 10px;
+        }
+        
+        .udhaar-box {
+            position: relative;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 18px 20px;
+            border-radius: 25px;
+            margin-bottom: 15px;
+        }
+        
+        .actions {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            display: flex;
+            gap: 12px;
+        }
+        
+        .edit-btn {
+            color: #93c5fd;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .delete-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            color: #f87171;
+        }
+        
+        .name {
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .amount {
+            color: #f87171;
+            margin-top: 5px;
+        }
+        
+        .date {
+            font-size: 13px;
+            opacity: 0.7;
+        }
+        
+        .add-btn {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #6366f1, #4338ca);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 15px;
+            box-shadow: 0 0 25px rgba(99, 102, 241, 0.8);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        {% for u in udhaars %}
+        <div class="udhaar-box">
+
+            <!-- EDIT + DELETE -->
+            <div class="actions">
+                <a class="edit-btn" href="/edit/{{ u.id }}/">✏️ Edit</a>
+
+                <form method="POST" action="/delete/{{ u.id }}/">
+                    {% csrf_token %}
+                    <button class="delete-btn">🗑️</button>
+                </form>
+            </div>
+
+            <div class="name">{{ u.friend_name }}</div>
+            <div class="amount">₹ {{ u.amount }}</div>
+            <div class="date">{{ u.date_given }}</div>
+
+        </div>
+        {% empty %}
+        <p>No udhaar found</p>
+        {% endfor %}
+
+    </div>
+
+    <a class="add-btn" href="/add/">➕ Add Udhaar</a>
+
+</body>
+
+</html>
